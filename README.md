@@ -14,6 +14,8 @@ Land subsidence along the northern coastline of Central Java is facing severe la
 
 This repository provides a full pipeline documentation implementing Small Baseline Subset Interferometric Synthetic Aperture Radar (SBAS-InSAR) with spatiotemporal deep learning models. The workflow processes 124 Sentinel-1 Single Look Complex (SLC) scenes acquired from January 2021 to April 2026 into an un-interpolated 5D tensor, benchmarking Convolutional Long Short-Term Memory (ConvLSTM), CNN-LSTM, and Pixel-Wise Linear Regression across multi-horizon recursive projections ($t+1$, $t+6$, and $t+17$) through the year 2030.
 
+<img width="2087" height="1113" alt="Resource Publikasi SosMed1" src="https://github.com/user-attachments/assets/740d0c8a-354f-4e97-9425-647189331eef" />
+
 ---
 
 ## SAR Mission and InSAR Processing Parameters
@@ -54,6 +56,8 @@ This repository provides a full pipeline documentation implementing Small Baseli
   - Coordinates: Latitude -6.992 ° S, Longitude 110.412 ° E
   - Geological Context: Stable bedrock formation verified against regional geodetic networks
 
+<img width="1759" height="709" alt="PPT SIDANG (2)1" src="https://github.com/user-attachments/assets/b1a8a78a-e846-4ef0-88c9-e0b79fa8acfa" />
+
 ---
 
 ## Spatiotemporal Tensor and GeoAI Methodology
@@ -83,6 +87,8 @@ To prevent temporal data leakage and short-term autocorrelation:
 - Validation Subset: February 2025 to July 2025
 - Transition Buffer 2: August 2025 (one-month exclusion buffer)
 - Testing Subset: September 2025 to April 2026
+
+<img width="515" height="702" alt="image (13)" src="https://github.com/user-attachments/assets/f62a4d24-293b-4c35-a68c-90a45689dd25" />
 
 ---
 
@@ -121,6 +127,9 @@ Models were evaluated on the holdout test set using open-loop recursive forecast
    - Decoupling spatial convolution from temporal recurrence via a 1D flattening step disrupted spatial adjacency, leading to error accumulation during multi-step recursive rollouts ($R^2 = 0.14$ at $t+17$).
 5. Edge Smoothing in 2030 Projections:
    - Deploying ConvLSTM recursively through 2030 projects up to 820.3 mm of additional ground settlement across Sriwulan, Purwosari, Bedono, Sayung, and Loireng villages. However, Surodadi Village, located on the northern boundary of the modeling grid, projected only 47.7 mm of cumulative settlement due to convolution padding effects and recursive variance contraction, highlighting a limitation of recursive convolution at spatial boundaries.
+
+<img width="1469" height="1578" alt="fig 8" src="https://github.com/user-attachments/assets/74e10b27-3cf5-4f59-91bb-52ea109c824c" />
+<img width="1688" height="1140" alt="fig 6" src="https://github.com/user-attachments/assets/b4ba3e1b-f79f-4c38-ab4a-ee30b31ad7c1" />
 
 ---
 
